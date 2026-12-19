@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    {"name": "A", "x": 0, "y": 0},
+    {"name": "B", "x": 1, "y": 0},
+    {"name": "C", "x": 3, "y": 0},
+    {"name": "D", "x": 4, "y": 0}
+  ],
+  "edges": [
+    {"source": "A", "target": "B", "weight": 2},
+    {"source": "C", "target": "D", "weight": 3}
+  ]
+}

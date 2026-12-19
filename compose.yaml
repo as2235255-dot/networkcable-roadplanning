@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mst-planner-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: planner
+      POSTGRES_USER: planner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-planner_dev_only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - planner-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U planner -d planner"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://planner:${POSTGRES_PASSWORD:-planner_dev_only}@db:5432/planner
+      DEMO_LOGIN_EMAIL: ${DEMO_LOGIN_EMAIL:-demo@planner.local}
+      DEMO_LOGIN_PASSWORD: ${DEMO_LOGIN_PASSWORD:-planner-demo}
+      PLANNER_HOST: 0.0.0.0
+      PLANNER_PORT: 8765
+    ports:
+      - "127.0.0.1:${PLANNER_PORT:-18765}:8765"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-19090}:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - planner-prometheus-data:/prometheus
+    depends_on:
+      - app
+
+volumes:
+  planner-postgres-data:
+  planner-prometheus-data:

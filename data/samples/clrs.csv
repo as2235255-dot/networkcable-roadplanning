@@ -1,0 +1,15 @@
+source,target,weight,blocked,penalty_multiplier
+a,b,4,false,1
+a,h,8,false,1
+b,c,8,false,1
+b,h,11,false,1
+c,d,7,false,1
+c,f,4,false,1
+c,i,2,false,1
+d,e,9,false,1
+d,f,14,false,1
+e,f,10,false,1
+f,g,2,false,1
+g,h,1,false,1
+g,i,6,false,1
+h,i,7,false,1

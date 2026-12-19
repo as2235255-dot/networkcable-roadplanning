@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    {"name": "Exchange", "x": 0, "y": 0},
+    {"name": "North", "x": 0, "y": 100},
+    {"name": "East", "x": 100, "y": 0},
+    {"name": "South", "x": 0, "y": -100},
+    {"name": "West", "x": -100, "y": 0}
+  ],
+  "edges": [
+    {"source": "Exchange", "target": "North", "weight": 100},
+    {"source": "Exchange", "target": "East", "weight": 100},
+    {"source": "Exchange", "target": "South", "weight": 100},
+    {"source": "Exchange", "target": "West", "weight": 100},
+    {"source": "North", "target": "East", "weight": 150, "penalty_multiplier": 1.5},
+    {"source": "South", "target": "West", "weight": 150, "blocked": true}
+  ]
+}

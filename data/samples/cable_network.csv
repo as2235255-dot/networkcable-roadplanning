@@ -1,0 +1,7 @@
+source,target,weight,blocked,penalty_multiplier
+Exchange,North,100,false,1
+Exchange,East,100,false,1
+Exchange,South,100,false,1
+Exchange,West,100,false,1
+North,East,150,false,1.5
+South,West,150,true,1

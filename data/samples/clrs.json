@@ -1,0 +1,29 @@
+{
+  "nodes": [
+    {"name": "a", "x": 0, "y": 0},
+    {"name": "b", "x": 1, "y": 0},
+    {"name": "c", "x": 2, "y": 0},
+    {"name": "d", "x": 3, "y": 0},
+    {"name": "e", "x": 4, "y": 0},
+    {"name": "f", "x": 3, "y": 1},
+    {"name": "g", "x": 2, "y": 2},
+    {"name": "h", "x": 1, "y": 1},
+    {"name": "i", "x": 2, "y": -1}
+  ],
+  "edges": [
+    {"source": "a", "target": "b", "weight": 4},
+    {"source": "a", "target": "h", "weight": 8},
+    {"source": "b", "target": "c", "weight": 8},
+    {"source": "b", "target": "h", "weight": 11},
+    {"source": "c", "target": "d", "weight": 7},
+    {"source": "c", "target": "f", "weight": 4},
+    {"source": "c", "target": "i", "weight": 2},
+    {"source": "d", "target": "e", "weight": 9},
+    {"source": "d", "target": "f", "weight": 14},
+    {"source": "e", "target": "f", "weight": 10},
+    {"source": "f", "target": "g", "weight": 2},
+    {"source": "g", "target": "h", "weight": 1},
+    {"source": "g", "target": "i", "weight": 6},
+    {"source": "h", "target": "i", "weight": 7}
+  ]
+}

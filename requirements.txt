@@ -1,0 +1,6 @@
+# Core algorithms use only the Python standard library. NetworkX is used only
+# by tests to independently cross-check minimum spanning tree costs.
+pytest>=7.0
+networkx>=3.0
+matplotlib>=3.8
+psycopg[binary]>=3.2
